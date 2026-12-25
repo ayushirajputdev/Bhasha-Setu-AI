@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fcfcfb;
+  --foreground: #18181b;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f1;
+  --border: #e4e4de;
+  --muted-foreground: #52525b;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --leading-prose-devanagari: 1.75;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans: var(--font-inter), var(--font-noto-sans-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-devanagari: var(--font-noto-sans-devanagari), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --leading-devanagari: var(--leading-prose-devanagari);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c0d0e;
+    --foreground: #f4f4f5;
+    --surface: #141618;
+    --surface-muted: #1b1e21;
+    --border: #272b30;
+    --muted-foreground: #a1a1aa;
+    --accent: #2dd4bf;
+    --accent-soft: #0f2624;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    line-height: var(--leading-prose-devanagari);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: var(--leading-prose-devanagari);
+    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Generous Devanagari + mixed Latin STEM prose spacing so matras never clip */
+.prose-devanagari,
+:lang(hi) .prose-bilingual {
+  font-family: var(--font-devanagari);
+  line-height: var(--leading-prose-devanagari);
+  padding-block: 0.125rem;
+}
+
+.prose-devanagari p,
+.prose-devanagari li,
+.prose-devanagari blockquote {
+  line-height: var(--leading-prose-devanagari);
+  overflow: visible;
+}
+
+/* Prevent clipped matras on headings containing Devanagari glyphs */
+.heading-devanagari {
+  font-family: var(--font-devanagari);
+  line-height: 1.45;
+  padding-block: 0.0625rem;
+}
+
+/* Keep KaTeX inline formulas legible alongside Devanagari line boxes */
+.katex {
+  font-size: 1.03em;
+  line-height: 1.25;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.5rem;
+  margin-block: 0.75rem;
+}

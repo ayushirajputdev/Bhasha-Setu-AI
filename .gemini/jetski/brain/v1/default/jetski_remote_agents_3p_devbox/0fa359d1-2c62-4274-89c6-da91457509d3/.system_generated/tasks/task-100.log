@@ -1,0 +1,93 @@
+npm notice run frontend@0.1.0 npx
+npm notice run 'tsc' --noEmit
+npm notice run frontend@0.1.0 lint
+npm notice run eslint
+
+/home/antigravity/frontend/src/components/ChapterReader.tsx
+  129:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/antigravity/frontend/src/components/ChapterReader.tsx:129:5
+  127 |   useEffect(() => {
+  128 |     let cancelled = false;
+> 129 |     setSelectedCitation(null);
+      |     ^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  130 |     setGlossaryQuery("");
+  131 |
+  132 |     void (async () => {  react-hooks/set-state-in-effect
+
+/home/antigravity/frontend/src/components/ConnectionBanner.tsx
+   93:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/antigravity/frontend/src/components/ConnectionBanner.tsx:93:5
+  91 |     const controller = new AbortController();
+  92 |     let settled = false;
+> 93 |     setWarmupState("checking");
+     |     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  94 |     onWarmupStateChange?.("checking");
+  95 |
+  96 |     const slowTimer = window.setTimeout(() => {                                                       react-hooks/set-state-in-effect
+  135:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/antigravity/frontend/src/components/ConnectionBanner.tsx:135:5
+  133 |         ? Math.ceil(apiError.retryAfterSec)
+  134 |         : DEFAULT_RATE_LIMIT_SEC;
+> 135 |     setCooldownUntil(Date.now() + seconds * 1000);
+      |     ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  136 |     setCooldownRemaining(seconds);
+  137 |     onCooldownChange?.(seconds);
+  138 |   }, [apiError, onCooldownChange]);  react-hooks/set-state-in-effect
+
+/home/antigravity/frontend/src/components/PresetAndIngestPanel.tsx
+  122:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/antigravity/frontend/src/components/PresetAndIngestPanel.tsx:122:5
+  120 |
+  121 |   useEffect(() => {
+> 122 |     setUploadLevel(defaultReadingLevel);
+      |     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  123 |   }, [defaultReadingLevel]);
+  124 |
+  125 |   const cachedMap = useMemo(() => {                                                                      react-hooks/set-state-in-effect
+  170:10  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/antigravity/frontend/src/components/PresetAndIngestPanel.tsx:170:10
+  168 |   useEffect(() => {
+  169 |     const controller = new AbortController();
+> 170 |     void loadPresets(levelFilter, controller.signal);
+      |          ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  171 |     return () => controller.abort();
+  172 |   }, [levelFilter, loadPresets]);
+  173 |  react-hooks/set-state-in-effect
+
+✖ 5 problems (5 errors, 0 warnings)
+

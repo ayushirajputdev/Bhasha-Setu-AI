@@ -1,0 +1,38 @@
+npm notice run frontend@0.1.0 npx
+npm notice run 'tsc' --noEmit
+npm notice run frontend@0.1.0 lint
+npm notice run eslint
+
+/home/antigravity/frontend/public/sw.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-globals')
+
+✖ 1 problem (0 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
+npm notice run frontend@0.1.0 build
+npm notice run next build
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 190ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.4s
+  Running TypeScript ...
+  Finished TypeScript in 4.7s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/5) ...
+  Generating static pages using 3 workers (1/5) 
+  Generating static pages using 3 workers (2/5) 
+  Generating static pages using 3 workers (3/5) 
+✓ Generating static pages using 3 workers (5/5) in 440ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ○ /manifest.webmanifest
+
+
+○  (Static)  prerendered as static content
+
